@@ -29,6 +29,16 @@ $printTempoHost = (strlen($model->Artist) > 0) ? 'artist' : (strlen($model->Subt
 <link rel="stylesheet" href="<?php echo($model->StaticsPrefix); ?>css/ukeGeeks.musicPrint.css" media="print" />
 <link rel="stylesheet" href="<?php echo($model->StaticsPrefix); ?>css/ugsEditorPlus.merged.css" title="ugsEditorCss" />
 <link rel="stylesheet" href="<?php echo($model->StaticsPrefix); ?>css/ugsEditorPlus.print.css" media="print" />
+<?php if ($model->TabFontSize > 0): ?>
+<style>
+/* overrides ukeGeeks.musicPrint.css's tab font-size, eg for wkhtmltopdf via ?tabFontSize= */
+@media print {
+	.ugs-song-wrap .ugsTabs {
+		font-size: <?php echo $model->TabFontSize; ?>pt;
+	}
+}
+</style>
+<?php endif; ?>
 <style>
 /* Inline metronome styles for mobile browser compatibility */
 .tempo-metronome {

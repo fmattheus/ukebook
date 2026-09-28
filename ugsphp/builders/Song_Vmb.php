@@ -52,6 +52,14 @@ class Song_Vmb extends _base_Vmb {
 			}
 		}
 
+		// Allow the print tab font size to be set/overridden via URL (eg by wkhtmltopdf), eg ?tabFontSize=12
+		if (isset($_GET['tabFontSize'])) {
+			$requestedTabFontSize = floatval($_GET['tabFontSize']);
+			if ($requestedTabFontSize >= 6 && $requestedTabFontSize <= 40) {
+				$viewModel->TabFontSize = $requestedTabFontSize;
+			}
+		}
+
 		// Check if this is part of a setlist navigation
 		$setlistFile = '';
 		$setlistIndex = 0;

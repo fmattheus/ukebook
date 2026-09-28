@@ -54,6 +54,9 @@ class Song_Vm extends _base_Vm {
 	/** Font size (pt), set via ?fontSize= URL parameter; 0 means "no override" */
 	public $FontSize = 0;
 
+	/** Tab font size (pt, print only), set via ?tabFontSize= URL parameter; 0 means "no override" (defaults to the 1.4em in ukeGeeks.musicPrint.css) */
+	public $TabFontSize = 0;
+
 	function __construct()
 	{
 		parent::__construct();

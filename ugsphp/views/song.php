@@ -17,6 +17,16 @@ document.getElementsByTagName('html')[0].className = 'ie';
 <link rel="stylesheet" type="text/css" href="<?php echo($model->StaticsPrefix); ?>/css/basic-page-layout.css" media="all" />
 <link rel="stylesheet" type="text/css" href="<?php echo($model->StaticsPrefix); ?>/css/ukeGeeks.music.css" media="all" />
 <link rel="stylesheet" href="<?php echo($model->StaticsPrefix); ?>/css/ukeGeeks.musicPrint.css" media="print" />
+<?php if ($model->TabFontSize > 0): ?>
+<style>
+/* overrides ukeGeeks.musicPrint.css's tab font-size, eg for wkhtmltopdf via ?tabFontSize= */
+@media print {
+	.ugs-song-wrap .ugsTabs {
+		font-size: <?php echo $model->TabFontSize; ?>pt;
+	}
+}
+</style>
+<?php endif; ?>
 <style>
 header aside a{
 	padding-left: 1em;
