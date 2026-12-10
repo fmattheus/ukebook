@@ -2108,6 +2108,7 @@ ukeGeeks.cpmParser = function() {
 		songDom = _parseInstr(songDom);
 		songDom = _parseSimpleInstr(songDom);
 		songDom = _markChordLines(songDom);
+		songDom = _nestVerses(songDom);
 		song.body = _export(songDom);
 		if (_columnCount > 1) {
 			song.body = '<div class="' + _classNames.ColumnWrap + ' ' + _classNames.ColumnCount + _columnCount + '">' + '<div class="' + _classNames.Column + '">' + song.body + '</div>' + '</div>';
@@ -2174,7 +2175,8 @@ ukeGeeks.cpmParser = function() {
 		blocks: /\s*{\s*(start_of_tab|sot|start_of_chorus|soc|sov|end_of_tab|eot|end_of_chorus|eoc|eov)\s*}\s*/im,
 		tabBlock: /\s*{\s*(start_of_tab|sot)\s*}\s*/im,
 		chorusBlock: /\s*{\s*(start_of_chorus|soc)\s*}\s*/im,
-		verseBlock: /\s*{\s*sov\s*}\s*/im
+		verseBlock: /\s*{\s*sov\s*}\s*/im,
+		verseEnd: /\s*{\s*eov\s*}\s*/im
 	};
 
 	/**
@@ -2373,6 +2375,9 @@ ukeGeeks.cpmParser = function() {
 					type: _getBlockType(lines[i]),
 					lines: []
 				};
+				if (_regEx.verseEnd.test(lines[i])) {
+					tmpBlk.endsVerse = true;
+				}
 				if (!isMarker) {
 					// Don't miss that first line!
 					tmpBlk.lines.push(lines[i]);
@@ -2549,6 +2554,41 @@ ukeGeeks.cpmParser = function() {
 			}
 		}
 		return song;
+	};
+
+	/**
+	 * Moves the nodes that follow a {sov} (e.g. tab blocks) into the verse node, so the whole
+	 * {sov}...{eov} section is exported as one ugsVerse element.
+	 * The verse ends at {eov}, or before the next {sov} or {soc} if {eov} is missing.
+	 * @method _nestVerses
+	 * @private
+	 * @param song {songNodeArray}
+	 * @return {songNodeArray}
+	 */
+	var _nestVerses = function(song) {
+		var result = [];
+		var verse = null;
+		for (var i = 0; i < song.length; i++) {
+			var node = song[i];
+			if (node.type == _blockTypeEnum.VerseBlock || node.type == _blockTypeEnum.ChorusBlock) {
+				verse = (node.type == _blockTypeEnum.VerseBlock) ? node : null;
+				result.push(node);
+			}
+			else if (verse !== null) {
+				if (node.endsVerse) {
+					// the {eov} node also holds the lines that follow it, so keep it after the verse
+					verse = null;
+					result.push(node);
+				}
+				else {
+					verse.lines.push(node);
+				}
+			}
+			else {
+				result.push(node);
+			}
+		}
+		return result;
 	};
 
 	/**

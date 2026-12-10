@@ -287,7 +287,7 @@ header aside a{
 })();
 </script>
 <?php endif; ?>
-<script type="text/javascript" src="<?php echo($model->StaticsPrefix); ?>/js/ukeGeeks.scriptasaurus.min.js"></script>
+<script type="text/javascript" src="<?php echo($model->StaticsPrefix); ?>/js/ukeGeeks.scriptasaurus.merged.js"></script>
 <script type="text/javascript" src="<?php echo($model->StaticsPrefix); ?>/js/startup.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
